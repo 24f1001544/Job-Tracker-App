@@ -9,12 +9,13 @@ from api import JobApplicationListAPI, JobApplicationAPI
 from auth import auth_bp
 
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": "*"}}) # Allow all origins for dev
+CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True, allow_headers='*')
 
 basedir = os.path.abspath(os.path.dirname(__name__))
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'job_tracker.sqlite3')
 app.config['SECRET_KEY'] = 'super-secret-key-change-me'
 app.config['SECURITY_PASSWORD_SALT'] = 'salt-change-me'
+app.config['SECURITY_PASSWORD_HASH'] = 'pbkdf2_sha512'
 app.config['SECURITY_TOKEN_AUTHENTICATION_HEADER'] = 'Authentication-Token'
 app.config['WTF_CSRF_ENABLED'] = False # Disable CSRF for API
 
